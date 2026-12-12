@@ -5,7 +5,7 @@ using System.Text;
 
 namespace C50_GSatTue_OOP02
 {
-    internal class InternationalShipment :Shipment
+    public class InternationalShipment :Shipment
     {
         //2 Constructor Chaining
         // Every derived class calls the base Shipment constructor with base(...) instead of repeating its initialization code.
@@ -64,6 +64,14 @@ namespace C50_GSatTue_OOP02
             base.PrintShipment();
             Console.WriteLine($"Distination Country: {destinationCountry}"
                 + $"Custom Fee: {customsFee}");
+        }
+        #endregion
+        #region PART02,Q09
+//        9 Sealed Method
+//In InternationalShipment, add a virtual GenerateCustomsReport().
+        public virtual void  GenerateCustomsReport()
+        {
+
         }
         #endregion
     }
