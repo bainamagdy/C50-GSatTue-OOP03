@@ -34,8 +34,10 @@ namespace C50_GSatTue_OOP02
             
             }
         }
+        //3 Override EstimatedCost
 
-        public decimal EstimatedCost
+
+        public override decimal EstimatedCost
         {
             get
             {
