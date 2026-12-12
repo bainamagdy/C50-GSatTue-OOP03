@@ -1,4 +1,6 @@
-﻿using System.Xml.Linq;
+﻿using C50_GSatTue_OOP01;
+using C50_GSatTue_OOP02;
+using System.Xml.Linq;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace C50_GSatTue_OOP03
@@ -34,6 +36,117 @@ namespace C50_GSatTue_OOP03
 
             //c) Can a sealed method be overridden? Why?
             //no, it can't because the keyword sealed prevent derived  classes from  override it 
+
+
+            #endregion
+
+            #region PART02 MAIN
+
+            Driver driver = new Driver()
+            {
+                DriverId = 1,
+                FullName = "Ahmed Mohamed",
+                PhoneNumber = "01012345678"
+            };
+
+
+            DeliveryCenter d1 = new DeliveryCenter();
+
+            d1.CenterName = "Smart Delivery Center";
+
+
+            d1.Driver = driver;
+
+
+
+            DeliveryAddress address1 = new DeliveryAddress(
+                "Cairo", "Nasr City", 10);
+
+            StandardShipment shipment1 = new StandardShipment(
+                "SH001", "Laptop", 3, 80, address1);
+
+
+
+            DeliveryAddress address2 = new DeliveryAddress(
+                "Cairo", "Maadi", 15);
+
+            ExpressShipment shipment2 = new ExpressShipment(
+                "SH002", "Mobile Phone", 2, 60, address2, 30);
+
+
+
+            DeliveryAddress address3 = new DeliveryAddress(
+                "Giza", "Dokki", 20);
+
+            InternationalShipment shipment3 = new InternationalShipment(
+                "SH003", "Television", 8, 120, address3, 100, "Germany");
+
+
+
+            d1.AddShipment(shipment1);
+            d1.AddShipment(shipment2);
+            d1.AddShipment(shipment3);
+
+
+
+            Console.WriteLine("==========================================");
+            Console.WriteLine("Delivery Center");
+            Console.WriteLine("==========================================");
+
+            Console.WriteLine($"Driver : {d1.Driver.FullName}");
+
+            d1.PrintAllShipments();
+
+
+
+            Console.WriteLine("\nPrinting Using DeliveryHelper...");
+
+            DeliveryHelper.PrintShipmentDetails(shipment1);
+
+            DeliveryHelper.PrintShipmentDetails(shipment2);
+
+            DeliveryHelper.PrintShipmentDetails(shipment3);
+
+
+
+            Console.WriteLine("\n==========================================");
+            Console.WriteLine("Updating Weight...");
+
+            Console.WriteLine($"Original Weight : {shipment1.Weight} KG");
+
+            shipment1.UpdateWeight(5);
+
+            Console.WriteLine($"Updated Weight : {shipment1.Weight} KG");
+
+            shipment1.UpdateWeight(5, 0.5m);
+
+            Console.WriteLine($"Updated Weight After Packing : {shipment1.Weight} KG");
+
+
+
+            Console.WriteLine("\n==========================================");
+            Console.WriteLine("Printing Using Shipment[]...");
+
+            Shipment[] shipments =
+            {
+    shipment1,
+    shipment2,
+    shipment3
+};
+
+            foreach (Shipment shipment in shipments)
+            {
+                shipment.PrintShipment();
+            }
+
+
+            // l. Demonstrate the sealed class and sealed method.
+
+            // CompletedShipment is a sealed class.
+            // It cannot be inherited by another class.
+
+            // A sealed method can be inherited,
+            // but it cannot be overridden again.
 
 
             #endregion
