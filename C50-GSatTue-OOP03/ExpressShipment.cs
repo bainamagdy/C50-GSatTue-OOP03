@@ -46,5 +46,15 @@ namespace C50_GSatTue_OOP02
 
             }
         }
+        #region Q04
+        //4 Override PrintShipment()
+        //Every derived class overrides PrintShipment(). Base fields are inherited; each row below is additional to the base set.
+
+        public override void PrintShipment()
+        {
+            base.PrintShipment();
+            Console.WriteLine($"Extra Fee: {extraFee}");
+        }
+        #endregion
     }
 }
