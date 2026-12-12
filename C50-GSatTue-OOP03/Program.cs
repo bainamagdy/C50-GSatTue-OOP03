@@ -17,7 +17,26 @@ namespace C50_GSatTue_OOP03
             //Static binding happens at compile time, such as method overloading.
             //Dynamic binding happens at runtime, such as method overriding and interface method implementation
 
+
+
+
+
             #endregion
-    }
+
+
+            #region PART01,Q02
+            //a) What is the purpose of the sealed keyword when applied to a class?
+            // The sealed keyword prevents other classes from inheriting from a class, so its implementation cannot be extended or changed through inheritance
+
+            //b) What is the difference between a sealed class and a sealed method?
+            //Sealed Class: A sealed class cannot be inherited.
+            //Sealed Method: A sealed method can be inherited, but it cannot be overridden in further derived classes.
+
+            //c) Can a sealed method be overridden? Why?
+            //no, it can't because the keyword sealed prevent derived  classes from  override it 
+
+
+            #endregion
+        }
     }
 }
