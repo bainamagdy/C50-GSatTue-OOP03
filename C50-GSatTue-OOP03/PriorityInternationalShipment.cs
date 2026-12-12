@@ -16,7 +16,7 @@ namespace C50_GSatTue_OOP03
 
         }
         //In PriorityInternationalShipment (inherits from InternationalShipment), override it and mark that override sealed.
-        public override void GenerateCustomsReport()
+        public sealed override void GenerateCustomsReport()
         {
 
         }
