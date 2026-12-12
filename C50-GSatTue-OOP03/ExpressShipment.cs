@@ -1,0 +1,48 @@
+﻿using C50_GSatTue_OOP01;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq.Expressions;
+using System.Security;
+using System.Text;
+
+namespace C50_GSatTue_OOP02
+{
+    internal class ExpressShipment:Shipment
+    {
+        //2 Constructor Chaining
+       // Every derived class calls the base Shipment constructor with base(...) instead of repeating its initialization code.
+
+        public ExpressShipment(string trakingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination,decimal extraFee) : base(trakingCode, description, weight, deliveryFee, destination)
+        {
+            ExtraFee = extraFee;
+
+        }
+        private decimal extraFee;
+        public decimal ExtraFee {
+            get
+            {
+                return extraFee;
+
+            }
+            set
+            {
+                if (value >=0)
+                { 
+                    extraFee= value;
+                }
+            
+            }
+        }
+
+        public decimal EstimatedCost
+        {
+            get
+            {
+               decimal value = DeliveryFee + (Weight * 5) +ExtraFee;
+                return value;
+
+            }
+        }
+    }
+}
