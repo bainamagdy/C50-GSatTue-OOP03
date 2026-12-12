@@ -27,7 +27,7 @@ namespace C50_GSatTue_OOP01
         public string CenterName { get; set; }
         private int counter;
         //Aggregation — create a Driver class (DriverId, FullName, PhoneNumber), then add a Driver property to
-        //DeliveryCenter.The driver must be able to exist independently of the delivery center.
+         //DeliveryCenter.The driver must be able to exist independently of the delivery center.
 
         public Driver Driver { get; set; }
         public DeliveryCenter()
@@ -102,7 +102,7 @@ namespace C50_GSatTue_OOP01
 
         }
 
-
+        //the same solution for question 06
         public void PrintAllShipments()
         {
             for (int i = 0; i < counter; i++)
