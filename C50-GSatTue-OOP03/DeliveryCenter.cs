@@ -1,4 +1,5 @@
-﻿using System;
+﻿using C50_GSatTue_OOP03;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.Metrics;
 using System.Text;
@@ -25,6 +26,10 @@ namespace C50_GSatTue_OOP01
         private Shipment[] shipments ;
         public string CenterName { get; set; }
         private int counter;
+        //Aggregation — create a Driver class (DriverId, FullName, PhoneNumber), then add a Driver property to
+        //DeliveryCenter.The driver must be able to exist independently of the delivery center.
+
+        public Driver Driver { get; set; }
         public DeliveryCenter()
         {
             shipments = new Shipment[20];
